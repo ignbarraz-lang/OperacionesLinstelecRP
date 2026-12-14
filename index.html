@@ -2,29 +2,20 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reto $1.000.000 - 2027 (CLP + JSONBin)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d14" />
+  <title>PocketRetro — Emulador Web</title>
   <style>
     :root {
-      --bg: #f1f6fb;
-      --surface: #ffffff;
-      --surface-soft: #eef5fc;
-      --text: #182738;
-      --text-muted: #586c82;
-      --blue: #2563eb;
-      --blue-soft: #dbeafe;
-      --blue-border: #bfdbfe;
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --green-soft: #dcfce7;
-      --green-border: #86efac;
-      --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
-      --border: #d9e4f0;
-      --shadow: 0 10px 26px rgba(15, 35, 65, 0.06);
-      --radius: 18px;
+      --bg: #0b0d14;
+      --surface: #151926;
+      --surface-active: #1f2538;
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.35);
+      --text: #f8fafc;
+      --text-dim: #94a3b8;
+      --border: #262c3f;
+      --success: #10b981;
     }
 
     * {
@@ -32,1137 +23,384 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #e8f1fb 0%, var(--bg) 280px);
+      background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 16px 12px 48px;
-      line-height: 1.4;
-    }
-
-    .app {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    /* Barra superior de usuario y nube */
-    .top-bar {
+      min-height: 100dvh;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(15, 35, 65, 0.04);
-    }
-
-    .user-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue), var(--green));
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .name-input {
-      border: 1px dashed transparent;
-      background: transparent;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-      padding: 4px 8px;
-      border-radius: 8px;
-      width: 100%;
-      max-width: 230px;
-      transition: all 0.2s;
-    }
-
-    .name-input:hover,
-    .name-input:focus {
-      outline: none;
-      background: #fff;
-      border-color: var(--blue-border);
-    }
-
-    .cloud-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sync-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .sync-badge.ok {
-      background: var(--green-soft);
-      color: var(--green-dark);
-    }
-
-    .sync-badge.error {
-      background: var(--red-soft);
-      color: var(--red);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .btn-mini {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-mini:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-    }
-
-    /* Header y Resumen */
-    .header-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: clamp(1.35rem, 4vw, 1.85rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .subtitle {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .btn-config {
-      background: var(--blue-soft);
-      color: var(--blue);
-      border: 1px solid var(--blue-border);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-config:hover {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    /* Panel de configuración desplegable */
-    .config-panel {
-      display: none;
-      background: var(--surface-soft);
-      border: 1px solid var(--blue-border);
-      border-radius: 14px;
       padding: 16px;
-      margin-bottom: 16px;
+      gap: 16px;
     }
 
-    .config-panel.open {
-      display: block;
-    }
-
-    .config-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .field input {
+    /* Cabecera minimalista */
+    header {
       width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-      background: #fff;
-    }
-
-    .presets {
+      max-width: 600px;
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 6px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 4px;
     }
 
-    .preset-chip {
-      border: 1px solid var(--blue-border);
-      background: #fff;
-      color: var(--blue);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .preset-chip:hover {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    /* Métricas principales */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .stat-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      letter-spacing: 0.03em;
-    }
-
-    .stat-value {
-      font-size: clamp(1.05rem, 3.2vw, 1.45rem);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-weight: 800;
-      margin-top: 2px;
-      color: var(--text);
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
     }
 
-    .stat-value.green {
-      color: var(--green);
-    }
-
-    .stat-value.blue {
-      color: var(--blue);
-    }
-
-    .stat-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Barra de progreso */
-    .progress-wrap {
-      margin-bottom: 12px;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 14px;
-      background: #e2ecf7;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--blue), var(--green));
-      border-radius: 999px;
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .plan-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      background: #f8fbff;
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      border-radius: 11px;
-    }
-
-    /* Banner mensaje positivo */
-    .motivation-banner {
-      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
-      border: 1px solid var(--green-border);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 11px 15px;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.06);
-      transition: transform 0.2s ease;
-    }
-
-    .motivation-banner.pop {
-      transform: scale(1.015);
-    }
-
-    /* Controles de filtros y acciones */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .filters {
-      display: flex;
-      gap: 6px;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .filter-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-action {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 11px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-action:hover {
-      border-color: var(--blue);
-      color: var(--blue);
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
     }
 
     .btn-reset {
-      color: var(--red);
-      border-color: #fecaca;
-      background: #fff5f5;
+      background: var(--surface);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
     }
 
-    .btn-reset:hover {
-      background: var(--red);
-      color: #fff;
-      border-color: var(--red);
+    /* Contenedor principal de configuración */
+    .setup-card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    /* Grilla de 100 casillas */
-    .grid-container {
+    .step-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Selector horizontal de consolas tipo chips */
+    .console-grid {
       display: grid;
-      grid-template-columns: repeat(10, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .tile {
-      background: var(--surface);
-      border: 1.5px solid var(--blue-border);
-      border-radius: 13px;
-      padding: 8px 4px;
-      min-height: 64px;
+    .console-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text-dim);
+      border-radius: 14px;
+      padding: 12px 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .console-btn.active {
+      background: var(--surface-active);
+      border-color: var(--primary);
+      color: var(--text);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    /* Zona táctil para subir archivo desde el celular */
+    .file-drop-area {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.05);
-      position: relative;
-    }
-
-    .tile:hover {
-      transform: translateY(-2px);
-      border-color: var(--blue);
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
-    }
-
-    .tile:active {
-      transform: scale(0.95);
-    }
-
-    .tile-num {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--blue);
-      background: var(--blue-soft);
-      padding: 1px 6px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-    }
-
-    .tile-amount {
-      font-size: clamp(0.75rem, 1.3vw, 0.88rem);
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
+      background: var(--bg);
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 24px 16px;
       text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .file-drop-area.has-file {
+      border-style: solid;
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .file-drop-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .file-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .file-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
       word-break: break-word;
     }
 
-    /* Estado marcado / tachado */
-    .tile.done {
-      background: var(--green-soft);
-      border-color: var(--green);
-      box-shadow: none;
+    .file-sub {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 4px;
     }
 
-    .tile.done .tile-num {
-      background: var(--green);
-      color: #fff;
-    }
-
-    .tile.done .tile-amount {
-      color: var(--green-dark);
-      text-decoration: line-through;
-      text-decoration-thickness: 2px;
-      opacity: 0.85;
-    }
-
-    .tile.hidden {
-      display: none;
-    }
-
-    .tile.highlight {
-      animation: pulseTile 1.2s ease 2;
-      border-color: var(--amber);
-      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.25);
-    }
-
-    @keyframes pulseTile {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-
-    /* Modal de confirmación */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(3px);
+    /* BIOS opcional para PS1 */
+    .bios-row {
       display: none;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: #fff;
-      border-radius: 18px;
-      padding: 22px;
-      max-width: 380px;
-      width: 100%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-      text-align: center;
-    }
-
-    .modal h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .modal p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    .modal-btns {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .modal-btns button {
-      flex: 1;
-      padding: 10px;
-      border-radius: 10px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-cancel {
-      background: #e2e8f0;
+    .bios-btn {
+      position: relative;
+      background: var(--surface-active);
       color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.8rem;
     }
 
-    .btn-confirm {
-      background: var(--red);
-      color: #fff;
+    .bios-btn input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
     }
 
-    /* Confeti */
-    .confetti {
-      position: fixed;
-      top: -12px;
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 2000;
-      animation: fall 2.6s linear forwards;
+    /* Botón principal de jugar */
+    .btn-launch {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px var(--primary-glow);
+      transition: transform 0.1s ease, opacity 0.2s ease;
     }
 
-    @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(720deg);
-        opacity: 0;
-      }
+    .btn-launch:active {
+      transform: scale(0.98);
     }
 
-    /* Responsive para celular */
-    @media (max-width: 780px) {
-      .grid-container {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 7px;
-      }
-      .tile {
-        min-height: 62px;
-      }
-      .tile-amount {
-        font-size: 0.84rem;
-      }
+    .btn-launch:disabled {
+      background: var(--surface-active);
+      color: var(--text-dim);
+      box-shadow: none;
+      cursor: not-allowed;
     }
 
-    @media (max-width: 480px) {
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-      .grid-container {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 6px;
-      }
+    /* Pantalla del emulador adaptada a móvil */
+    .player-stage {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      flex: 1;
+      min-height: 65dvh;
+      background: #000;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    #game {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hint-footer {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      text-align: center;
+      max-width: 500px;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
 
-<div class="app">
-  <!-- Barra superior: Nombre + Estado Nube JSONBin -->
-  <div class="top-bar">
-    <div class="user-box">
-      <div class="avatar" id="userAvatar">B</div>
-      <input
-        type="text"
-        id="userNameInput"
-        class="name-input"
-        placeholder="Escribe tu nombre aquí..."
-        maxlength="32"
-        onchange="updateUserName(this.value)"
-      />
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>PocketRetro</span>
     </div>
+    <button id="reset-btn" class="btn-reset" onclick="location.reload()">Cambiar juego</button>
+  </header>
 
-    <div class="cloud-controls">
-      <span id="syncBadge" class="sync-badge">
-        <span class="dot"></span>
-        <span id="syncText">Conectando nube...</span>
-      </span>
-      <button class="btn-mini" onclick="syncFromCloud(true)" title="Descargar progreso desde JSONBin">
-        ☁️ Sincronizar
-      </button>
-    </div>
-  </div>
-
-  <!-- Tarjeta principal de resumen -->
-  <div class="header-card">
-    <div class="header-top">
-      <div>
-        <h1 id="mainTitle">Reto $1.010.000 - 2027</h1>
-        <p class="subtitle">Tacha las casillas cuando ahorres el monto en pesos chilenos (CLP)</p>
-      </div>
-      <button class="btn-config" onclick="toggleConfig()">⚙️ Ajustar Meta y Fechas</button>
-    </div>
-
-    <!-- Configuración desplegable -->
-    <div class="config-panel" id="configPanel">
-      <div class="config-grid">
-        <div class="field">
-          <label for="baseAmountInput">Valor base por casilla (CLP)</label>
-          <input type="number" id="baseAmountInput" min="10" step="10" value="200" onchange="updateSettings()" />
-          <div class="presets">
-            <button type="button" class="preset-chip" onclick="setBaseAmount(100)">$100</button>
-            <button type="button" class="preset-chip" onclick="setBaseAmount(200)">$200</button>
-            <button type="button" class="preset-chip" onclick="setBaseAmount(500)">$500</button>
-            <button type="button" class="preset-chip" onclick="setBaseAmount(1000)">$1.000</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="startDateInput">Desde cuándo</label>
-          <input type="date" id="startDateInput" onchange="updateSettings()" />
-        </div>
-
-        <div class="field">
-          <label for="endDateInput">Hasta cuándo</label>
-          <input type="date" id="endDateInput" onchange="updateSettings()" />
-        </div>
-      </div>
-      <p style="font-size: 0.8rem; color: var(--text-muted);">
-        💡 Cada casilla multiplica su número (1 al 100) por el valor base. Con <strong>$200</strong> la meta total es <strong>$1.010.000</strong>.
-      </p>
-    </div>
-
-    <!-- Métricas -->
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-label">Total Ahorrado</div>
-        <div class="stat-value green" id="savedTotal">$0</div>
-        <div class="stat-sub" id="remainingText">Faltan $1.010.000</div>
-      </div>
-
-      <div class="stat-box">
-        <div class="stat-label">Progreso</div>
-        <div class="stat-value blue" id="percentText">0,0%</div>
-        <div class="stat-sub" id="tilesCountText">0 de 100 casillas</div>
-      </div>
-
-      <div class="stat-box">
-        <div class="stat-label">Meta Total</div>
-        <div class="stat-value" id="goalTotal">$1.010.000</div>
-        <div class="stat-sub" id="baseLabel">Base: $200 × casilla</div>
+  <!-- Panel táctil de selección -->
+  <section id="setup-panel" class="setup-card">
+    <div>
+      <span class="step-label">1. Elige la consola</span>
+      <div class="console-grid" id="console-grid">
+        <button type="button" class="console-btn" data-core="nes">NES</button>
+        <button type="button" class="console-btn" data-core="snes">SNES</button>
+        <button type="button" class="console-btn" data-core="gba">GBA</button>
+        <button type="button" class="console-btn" data-core="segaMD">Genesis</button>
+        <button type="button" class="console-btn active" data-core="n64">N64</button>
+        <button type="button" class="console-btn" data-core="psx">PS1</button>
       </div>
     </div>
 
-    <!-- Barra de progreso -->
-    <div class="progress-wrap">
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressFill"></div>
+    <div>
+      <span class="step-label">2. Selecciona el archivo en tu teléfono</span>
+      <div class="file-drop-area" id="drop-area">
+        <input type="file" id="rom-input" />
+        <div class="file-icon" id="file-icon">📁</div>
+        <div class="file-title" id="file-title">Toca aquí para buscar tu juego</div>
+        <div class="file-sub" id="file-sub">Soporta .zip, .z64, .n64, .chd, .iso, .gba, .sfc, .nes</div>
       </div>
     </div>
 
-    <!-- Planificador según fechas -->
-    <div class="plan-info">
-      <span id="dateRangeLabel">📅 Período: 01/01/2027 al 31/12/2027</span>
-      <strong id="weeklyPaceLabel">Ritmo sugerido: $19.423 / semana</strong>
-    </div>
-  </div>
-
-  <!-- Banner de mensajes positivos -->
-  <div class="motivation-banner" id="motivationBanner">
-    <span>✨</span>
-    <span id="motivationText">¡Cada casilla tachada te acerca más a tu meta en pesos chilenos!</span>
-  </div>
-
-  <!-- Barra de filtros y acciones -->
-  <div class="toolbar">
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">Todas (100)</button>
-      <button class="filter-btn" data-filter="pending" onclick="setFilter('pending', this)">Pendientes</button>
-      <button class="filter-btn" data-filter="done" onclick="setFilter('done', this)">Listas</button>
+    <!-- Opción BIOS visible solo al tocar PS1 -->
+    <div class="bios-row" id="bios-row">
+      <span id="bios-label">BIOS PS1 (Opcional)</span>
+      <div class="bios-btn">
+        Elegir .bin
+        <input type="file" id="bios-input" accept=".bin" />
+      </div>
     </div>
 
-    <div class="actions">
-      <button class="btn-action" onclick="pickRandomTile()">🎲 Casilla al azar</button>
-      <button class="btn-action btn-reset" onclick="openResetModal()">Reiniciar</button>
-    </div>
-  </div>
+    <button id="launch-btn" class="btn-launch" disabled>Jugar Ahora</button>
+  </section>
 
-  <!-- Grilla de 100 casillas -->
-  <div class="grid-container" id="grid"></div>
-</div>
+  <!-- Contenedor donde arranca el juego -->
+  <main id="player-stage" class="player-stage">
+    <div id="game"></div>
+  </main>
 
-<!-- Modal Reiniciar -->
-<div class="modal-backdrop" id="resetModal">
-  <div class="modal">
-    <h3>¿Reiniciar todo el tablero?</h3>
-    <p>Se desmarcarán todas las casillas y el ahorro volverá a $0 tanto aquí como en tu nube JSONBin.</p>
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeResetModal()">Cancelar</button>
-      <button class="btn-confirm" onclick="confirmReset()">Sí, reiniciar</button>
-    </div>
-  </div>
-</div>
+  <p id="hint-footer" class="hint-footer">
+    Gira tu teléfono en horizontal para tener controles táctiles más cómodos o conecta un mando por Bluetooth.
+  </p>
 
-<script>
-  /* ========== CONFIGURACIÓN JSONBIN (TU BIN) ========== */
-  const JSONBIN_CONFIG = {
-    masterKey: "$2a$10$d5wiwzZ.u1m2caXKKtWSGuo4.hnU4mEWvEiCaj9XFa6IpBOA0UP0a",
-    binId: "69b37960c3097a1dd51edd41",
-    baseUrl: "https://api.jsonbin.io/v3/b"
-  };
+  <script>
+    const consoleBtns = document.querySelectorAll('.console-btn');
+    const romInput = document.getElementById('rom-input');
+    const dropArea = document.getElementById('drop-area');
+    const fileIcon = document.getElementById('file-icon');
+    const fileTitle = document.getElementById('file-title');
+    const fileSub = document.getElementById('file-sub');
+    const biosRow = document.getElementById('bios-row');
+    const biosInput = document.getElementById('bios-input');
+    const biosLabel = document.getElementById('bios-label');
+    const launchBtn = document.getElementById('launch-btn');
+    const setupPanel = document.getElementById('setup-panel');
+    const playerStage = document.getElementById('player-stage');
+    const resetBtn = document.getElementById('reset-btn');
+    const hintFooter = document.getElementById('hint-footer');
 
-  const LOCAL_STORAGE_KEY = "reto_100_casillas_clp_v2";
+    let selectedCore = 'n64';
 
-  const POSITIVE_MESSAGES = [
-    "¡Excelente paso, {name}! Sumaste {amount} más a tu meta.",
-    "¡Constancia pura, {name}! Esos {amount} ya están asegurados.",
-    "¡Imparable! Una casilla menos y {amount} más en tu bolsillo.",
-    "¡Así se hace, {name}! Cada peso chileno cuenta para lograrlo.",
-    "¡Gran disciplina! Ya llevas {total} acumulados.",
-    "¡Paso firme hacia la meta! Agregaste {amount} hoy."
-  ];
+    // 1. Selección de consola mediante botones táctiles
+    consoleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        consoleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCore = btn.dataset.core;
 
-  /* ========== ESTADO DE LA APLICACIÓN ========== */
-  let state = {
-    userName: "Brayan",
-    baseAmount: 200,
-    startDate: "2027-01-01",
-    endDate: "2027-12-31",
-    completed: [],
-    updatedAt: null
-  };
-
-  let currentFilter = "all";
-  let saveTimeout = null;
-  let isSyncing = false;
-
-  /* ========== FORMATEADOR PESOS CHILENOS (CLP) ========== */
-  const clpFormatter = new Intl.NumberFormat("es-CL", {
-    style: "currency",
-    currency: "CLP",
-    maximumFractionDigits: 0
-  });
-
-  function formatCLP(value) {
-    return clpFormatter.format(Math.round(value));
-  }
-
-  /* ========== SINCRONIZACIÓN CON JSONBIN ========== */
-  function setSyncBadge(status, text) {
-    const badge = document.getElementById("syncBadge");
-    const label = document.getElementById("syncText");
-    badge.className = "sync-badge" + (status === "ok" ? " ok" : status === "error" ? " error" : "");
-    label.textContent = text;
-  }
-
-  function saveLocal() {
-    state.updatedAt = new Date().toISOString();
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
-  }
-
-  function loadLocal() {
-    try {
-      const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        state = { ...state, ...parsed };
-      }
-    } catch (e) {
-      console.warn("Error leyendo localStorage:", e);
-    }
-  }
-
-  async function syncFromCloud(showAlert = false) {
-    if (isSyncing) return;
-    isSyncing = true;
-    setSyncBadge("pending", "Sincronizando...");
-
-    try {
-      const res = await fetch(`${JSONBIN_CONFIG.baseUrl}/${JSONBIN_CONFIG.binId}/latest`, {
-        method: "GET",
-        headers: {
-          "X-Master-Key": JSONBIN_CONFIG.masterKey,
-          "Content-Type": "application/json"
-        }
+        // Mostrar selector de BIOS solo si es PS1
+        biosRow.style.display = selectedCore === 'psx' ? 'flex' : 'none';
       });
+    });
 
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const record = data.record || {};
+    // 2. Detectar archivo elegido desde el almacenamiento del celular
+    // Nota: No restringimos el atributo 'accept' para evitar que Android o iOS oculten archivos .z64, .chd o .iso en el explorador
+    romInput.addEventListener('change', () => {
+      if (romInput.files.length > 0) {
+        const file = romInput.files[0];
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
 
-      if (record.retoAhorroCLP) {
-        state = { ...state, ...record.retoAhorroCLP };
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
-        syncInputsWithState();
-        renderAll();
-        const hora = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
-        setSyncBadge("ok", `Nube OK (${hora})`);
-        if (showAlert) showBanner(`☁️ Progreso sincronizado desde JSONBin (${hora})`);
-      } else {
-        // Si aún no existe la sección retoAhorroCLP en el Bin, la creamos sin tocar el resto del Bin
-        await saveToCloudNow();
+        dropArea.classList.add('has-file');
+        fileIcon.textContent = '✅';
+        fileTitle.textContent = file.name;
+        fileSub.textContent = `Listo para iniciar (${sizeMB} MB)`;
+        launchBtn.disabled = false;
       }
-    } catch (err) {
-      console.error("Error cargando desde JSONBin:", err);
-      setSyncBadge("error", "Sin conexión (Local)");
-      if (showAlert) showBanner("⚠️ No se pudo conectar a JSONBin; tus datos siguen guardados localmente.");
-    } finally {
-      isSyncing = false;
-    }
-  }
+    });
 
-  function scheduleCloudSave() {
-    saveLocal();
-    setSyncBadge("pending", "Guardando en nube...");
-    clearTimeout(saveTimeout);
-    saveTimeout = setTimeout(() => {
-      saveToCloudNow();
-    }, 650);
-  }
+    // Feedback si selecciona BIOS de PS1
+    biosInput.addEventListener('change', () => {
+      if (biosInput.files.length > 0) {
+        biosLabel.textContent = `BIOS: ${biosInput.files[0].name}`;
+      }
+    });
 
-  async function saveToCloudNow() {
-    try {
-      // 1. Leemos el Bin actual primero para NO sobrescribir 'inventory' ni otros datos que ya tengas en ese Bin
-      const getRes = await fetch(`${JSONBIN_CONFIG.baseUrl}/${JSONBIN_CONFIG.binId}/latest`, {
-        method: "GET",
-        headers: {
-          "X-Master-Key": JSONBIN_CONFIG.masterKey,
-          "Content-Type": "application/json"
-        }
-      });
+    // 3. Arrancar el emulador a pantalla completa
+    launchBtn.addEventListener('click', () => {
+      const file = romInput.files[0];
+      if (!file) return;
 
-      let currentRecord = {};
-      if (getRes.ok) {
-        const currentData = await getRes.json();
-        currentRecord = currentData.record || {};
+      // Ocultar menú de configuración para dar todo el espacio al juego en el teléfono
+      setupPanel.style.display = 'none';
+      hintFooter.style.display = 'none';
+      playerStage.style.display = 'block';
+      resetBtn.style.display = 'block';
+
+      window.EJS_player = '#game';
+      window.EJS_core = selectedCore;
+      window.EJS_gameName = file.name.replace(/\.[^/.]+$/, "");
+      window.EJS_gameUrl = URL.createObjectURL(file);
+      window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+      window.EJS_startOnLoaded = true;
+      window.EJS_language = 'es-ES';
+      window.EJS_VirtualGamepadSettings = { enabled: true };
+
+      if (selectedCore === 'psx' && biosInput.files.length > 0) {
+        window.EJS_biosUrl = URL.createObjectURL(biosInput.files[0]);
       }
 
-      // 2. Actualizamos únicamente la propiedad retoAhorroCLP dentro del Bin
-      const updatedRecord = {
-        ...currentRecord,
-        retoAhorroCLP: state
-      };
-
-      const putRes = await fetch(`${JSONBIN_CONFIG.baseUrl}/${JSONBIN_CONFIG.binId}`, {
-        method: "PUT",
-        headers: {
-          "X-Master-Key": JSONBIN_CONFIG.masterKey,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(updatedRecord)
-      });
-
-      if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
-      const hora = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
-      setSyncBadge("ok", `Guardado ${hora}`);
-    } catch (err) {
-      console.error("Error guardando en JSONBin:", err);
-      setSyncBadge("error", "Error nube (Guardado local)");
-    }
-  }
-
-  /* ========== LÓGICA DE INTERFAZ Y CÁLCULOS ========== */
-  function syncInputsWithState() {
-    document.getElementById("userNameInput").value = state.userName || "";
-    document.getElementById("baseAmountInput").value = state.baseAmount || 200;
-    document.getElementById("startDateInput").value = state.startDate || "2027-01-01";
-    document.getElementById("endDateInput").value = state.endDate || "2027-12-31";
-    updateAvatarAndTitle();
-  }
-
-  function updateAvatarAndTitle() {
-    const cleanName = (state.userName || "").trim();
-    const initial = cleanName ? cleanName.charAt(0).toUpperCase() : "💰";
-    document.getElementById("userAvatar").textContent = initial;
-
-    const totalGoal = 5050 * state.baseAmount;
-    const yearLabel = state.endDate ? state.endDate.slice(0, 4) : "2027";
-    const ownerSuffix = cleanName ? ` · ${cleanName}` : "";
-    document.getElementById("mainTitle").textContent = `Reto ${formatCLP(totalGoal)} - ${yearLabel}${ownerSuffix}`;
-  }
-
-  function updateUserName(val) {
-    state.userName = val.trim();
-    updateAvatarAndTitle();
-    scheduleCloudSave();
-  }
-
-  function toggleConfig() {
-    document.getElementById("configPanel").classList.toggle("open");
-  }
-
-  function setBaseAmount(val) {
-    document.getElementById("baseAmountInput").value = val;
-    updateSettings();
-  }
-
-  function updateSettings() {
-    const newBase = Math.max(10, parseInt(document.getElementById("baseAmountInput").value, 10) || 200);
-    const newStart = document.getElementById("startDateInput").value || "2027-01-01";
-    const newEnd = document.getElementById("endDateInput").value || "2027-12-31";
-
-    state.baseAmount = newBase;
-    state.startDate = newStart;
-    state.endDate = newEnd;
-
-    updateAvatarAndTitle();
-    renderAll();
-    scheduleCloudSave();
-  }
-
-  function formatDateShort(isoStr) {
-    if (!isoStr || !isoStr.includes("-")) return isoStr;
-    const [y, m, d] = isoStr.split("-");
-    return `${d}/${m}/${y}`;
-  }
-
-  function renderStats() {
-    const totalGoal = 5050 * state.baseAmount;
-    const saved = state.completed.reduce((acc, num) => acc + num * state.baseAmount, 0);
-    const remaining = Math.max(0, totalGoal - saved);
-    const percent = totalGoal > 0 ? (saved / totalGoal) * 100 : 0;
-
-    document.getElementById("savedTotal").textContent = formatCLP(saved);
-    document.getElementById("remainingText").textContent =
-      remaining === 0 ? "¡Meta completada al 100%! 🎉" : `Faltan ${formatCLP(remaining)}`;
-    document.getElementById("percentText").textContent = `${percent.toFixed(1).replace(".", ",")}%`;
-    document.getElementById("tilesCountText").textContent = `${state.completed.length} de 100 casillas`;
-    document.getElementById("goalTotal").textContent = formatCLP(totalGoal);
-    document.getElementById("baseLabel").textContent = `Base: ${formatCLP(state.baseAmount)} × casilla`;
-    document.getElementById("progressFill").style.width = `${Math.min(100, percent)}%`;
-
-    // Cálculo de fechas y ritmo semanal sugerido
-    document.getElementById("dateRangeLabel").textContent =
-      `📅 Período: ${formatDateShort(state.startDate)} al ${formatDateShort(state.endDate)}`;
-
-    const start = new Date(state.startDate + "T00:00:00");
-    const end = new Date(state.endDate + "T23:59:59");
-    const diffDays = Math.max(1, Math.ceil((end - start) / (1000 * 60 * 60 * 24)));
-    const weeks = Math.max(1, diffDays / 7);
-    const weeklyNeeded = remaining / weeks;
-
-    document.getElementById("weeklyPaceLabel").textContent =
-      remaining === 0
-        ? "🏆 ¡Objetivo cumplido!"
-        : `Ritmo sugerido: ${formatCLP(weeklyNeeded)} / semana`;
-  }
-
-  function renderGrid() {
-    const grid = document.getElementById("grid");
-    grid.innerHTML = "";
-    const completedSet = new Set(state.completed);
-
-    for (let i = 1; i <= 100; i++) {
-      const isDone = completedSet.has(i);
-      const amount = i * state.baseAmount;
-
-      const tile = document.createElement("div");
-      tile.className = "tile" + (isDone ? " done" : "");
-      tile.dataset.num = i;
-
-      if (
-        (currentFilter === "pending" && isDone) ||
-        (currentFilter === "done" && !isDone)
-      ) {
-        tile.classList.add("hidden");
+      if (selectedCore === 'n64') {
+        window.EJS_defaultOptions = {
+          'mupen64plus-rdp-plugin': 'gliden64',
+          'mupen64plus-rsp-plugin': 'hle'
+        };
       }
 
-      tile.innerHTML = `
-        <span class="tile-num">#${i}</span>
-        <span class="tile-amount">${formatCLP(amount)}</span>
-      `;
-
-      tile.onclick = () => toggleTile(i);
-      grid.appendChild(tile);
-    }
-  }
-
-  function renderAll() {
-    renderStats();
-    renderGrid();
-  }
-
-  function toggleTile(num) {
-    const idx = state.completed.indexOf(num);
-    const prevCount = state.completed.length;
-
-    if (idx === -1) {
-      state.completed.push(num);
-      state.completed.sort((a, b) => a - b);
-
-      const amountStr = formatCLP(num * state.baseAmount);
-      const savedTotal = state.completed.reduce((acc, n) => acc + n * state.baseAmount, 0);
-      const nameToUse = (state.userName || "").trim() || "crack";
-      const template = POSITIVE_MESSAGES[Math.floor(Math.random() * POSITIVE_MESSAGES.length)];
-      const msg = template
-        .replace("{name}", nameToUse)
-        .replace("{amount}", amountStr)
-        .replace("{total}", formatCLP(savedTotal));
-
-      showBanner(`🎉 ${msg}`);
-
-      // Confeti en hitos (25, 50, 75, 100 casillas)
-      const newCount = state.completed.length;
-      if ([25, 50, 75, 100].includes(newCount) && newCount > prevCount) {
-        launchConfetti();
-      }
-    } else {
-      state.completed.splice(idx, 1);
-      showBanner(`↩️ Casilla #${num} desmarcada.`);
-    }
-
-    renderAll();
-    scheduleCloudSave();
-  }
-
-  function showBanner(text) {
-    const banner = document.getElementById("motivationBanner");
-    document.getElementById("motivationText").textContent = text;
-    banner.classList.remove("pop");
-    void banner.offsetWidth;
-    banner.classList.add("pop");
-  }
-
-  function setFilter(filter, btn) {
-    currentFilter = filter;
-    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderGrid();
-  }
-
-  function pickRandomTile() {
-    const completedSet = new Set(state.completed);
-    const pending = [];
-    for (let i = 1; i <= 100; i++) {
-      if (!completedSet.has(i)) pending.push(i);
-    }
-    if (pending.length === 0) {
-      showBanner("🏆 ¡Ya completaste las 100 casillas!");
-      return;
-    }
-
-    const chosen = pending[Math.floor(Math.random() * pending.length)];
-    showBanner(`🎲 Sugerencia del día: Casilla #${chosen} por ${formatCLP(chosen * state.baseAmount)}`);
-
-    if (currentFilter === "done") {
-      setFilter("all", document.querySelector('.filter-btn[data-filter="all"]'));
-    }
-
-    const tileEl = document.querySelector(`.tile[data-num="${chosen}"]`);
-    if (tileEl) {
-      tileEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      tileEl.classList.remove("highlight");
-      void tileEl.offsetWidth;
-      tileEl.classList.add("highlight");
-    }
-  }
-
-  function openResetModal() {
-    document.getElementById("resetModal").classList.add("open");
-  }
-
-  function closeResetModal() {
-    document.getElementById("resetModal").classList.remove("open");
-  }
-
-  function confirmReset() {
-    state.completed = [];
-    closeResetModal();
-    renderAll();
-    showBanner("🔄 Tablero reiniciado a $0. ¡Listo para volver a empezar!");
-    scheduleCloudSave();
-  }
-
-  function launchConfetti() {
-    const colors = ["#2563eb", "#16a34a", "#f59e0b", "#10b981", "#3b82f6"];
-    for (let i = 0; i < 45; i++) {
-      const piece = document.createElement("div");
-      piece.className = "confetti";
-      piece.style.left = Math.random() * 100 + "vw";
-      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-      piece.style.animationDuration = 2 + Math.random() * 1.5 + "s";
-      document.body.appendChild(piece);
-      setTimeout(() => piece.remove(), 3600);
-    }
-  }
-
-  /* ========== INICIALIZACIÓN ========== */
-  loadLocal();
-  syncInputsWithState();
-  renderAll();
-  syncFromCloud(false);
-</script>
-
+      const script = document.createElement('script');
+      script.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+      document.body.appendChild(script);
+    });
+  </script>
 </body>
 </html>
